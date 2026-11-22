@@ -1,0 +1,12 @@
+# Equivalente en Cloudflare de las cabeceras de nginx.conf.
+# HTML y demás archivos usan el default de Cloudflare
+# (public, max-age=0, must-revalidate + ETag), igual que el "no-cache" anterior.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# Assets con hash de Astro: caché de un año
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

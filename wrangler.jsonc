@@ -1,0 +1,13 @@
+{
+  // juanotavalo.dev — Astro estático servido con Workers Static Assets (sin Worker script)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "juanotavalo-dev",
+  "compatibility_date": "2026-11-22",
+  "assets": {
+    "directory": "./dist",
+    // Astro genera dist/404.html; se sirve con status 404 para rutas inexistentes
+    "not_found_handling": "404-page",
+    // build.format = 'directory' → /lab/index.html; /lab redirige a /lab/
+    "html_handling": "auto-trailing-slash"
+  }
+}
