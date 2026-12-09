@@ -82,7 +82,7 @@ const es = {
   serviceTeaser: {
     eyebrow: 'Servicio',
     title: 'Conecta tu ERP a la IA',
-    text: 'Pregúntale a Perseo, Mónica, Contífico, Aspel, SAP Business One o tu sistema propio en español, y arma dashboards desde Claude o ChatGPT. Sin cambiar de sistema.',
+    text: 'Pide en español el dashboard que necesitas y la IA lo arma con los datos de Perseo, Mónica, Contífico, Aspel, SAP Business One o tu sistema propio. Sin esperar a que alguien lo haga en Power BI.',
     cta: 'Ver el servicio',
   },
   projects: {

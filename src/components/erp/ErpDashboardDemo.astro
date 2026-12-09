@@ -1,0 +1,400 @@
+---
+import { getDemoViews, DEMO_UI } from '@/data/erp-demo';
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const views = getDemoViews(locale);
+const ui = DEMO_UI[locale];
+---
+
+<figure class="dash" data-dash aria-label={ui.app}>
+  <!-- Window bar -->
+  <div class="dash-bar">
+    <span class="flex gap-1.5" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="font-mono text-xs text-muted">{ui.app}</span>
+    <span class="flex items-center gap-1.5" role="group" aria-label={ui.roleLabel}>
+      <span class="hidden sm:inline font-mono text-[11px] text-muted">{ui.roleLabel}</span>
+      <button type="button" class="dash-role" data-role="manager" aria-pressed="true">{ui.roles.manager}</button>
+      <button type="button" class="dash-role" data-role="marketing" aria-pressed="false">{ui.roles.marketing}</button>
+    </span>
+  </div>
+
+  <div class="dash-body">
+    <!-- Menu -->
+    <nav class="dash-menu" aria-label="Menú del dashboard">
+      {
+        views.map((v, i) => (
+          <button type="button" class="dash-item" data-menu={i} aria-current="false">
+            <span class="dash-ico" aria-hidden="true">{['▤', '▦', '◷', '◎'][i]}</span>
+            {v.menu}
+          </button>
+        ))
+      }
+    </nav>
+
+    <div class="dash-main">
+      <!-- Ask box -->
+      <form class="dash-ask" data-form>
+        <span class="dash-spark" aria-hidden="true">✦</span>
+        <input name="q" class="flex-1 min-w-0 bg-transparent text-sm outline-none" placeholder={ui.placeholder} aria-label={ui.placeholder} autocomplete="off" />
+        <button class="dash-send">{ui.ask}</button>
+      </form>
+      <div class="mt-2 flex gap-2 overflow-x-auto pb-1 dash-chips">
+        {views.map((v, i) => <button type="button" class="dash-chip" data-chip={i}>{v.prompt}</button>)}
+      </div>
+
+      <p class="dash-answer" data-answer aria-live="polite">{ui.empty}</p>
+
+      <!-- Dashboard -->
+      <div class="dash-board" data-board>
+        <div class="grid grid-cols-3 gap-2.5" data-kpis></div>
+        <div class="mt-2.5 grid gap-2.5" data-charts>
+          <div class="dash-card" data-line-card>
+            <p class="dash-card-title" data-line-title></p>
+            <svg viewBox="0 0 300 110" class="mt-2 w-full h-[110px]" preserveAspectRatio="none" aria-hidden="true">
+              <path data-area fill="var(--color-accent)" fill-opacity="0.1" d="" />
+              <path data-line fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="" pathLength="1" />
+            </svg>
+            <div class="mt-1 flex justify-between font-mono text-[9px] text-muted" data-line-labels></div>
+          </div>
+          <div class="dash-card">
+            <p class="dash-card-title" data-bars-title></p>
+            <ul class="mt-3 space-y-2" data-bars></ul>
+          </div>
+        </div>
+        <div class="dash-card mt-2.5">
+          <p class="dash-card-title" data-table-title></p>
+          <table class="mt-2 w-full text-xs">
+            <thead><tr data-thead class="text-left text-muted"></tr></thead>
+            <tbody data-tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption class="px-4 pb-3 text-[11px] text-muted">{ui.note}</figcaption>
+</figure>
+
+<style is:global>
+  .dash {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
+    background: var(--color-bg);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.25);
+  }
+  .dash-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+  .dash-bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--color-border);
+  }
+  .dash-role {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    font-size: 11px;
+    color: var(--color-muted);
+  }
+  .dash-role[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .dash-body {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 720px) {
+    .dash-body {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+  }
+  .dash-menu {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding: 0.6rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  @media (min-width: 720px) {
+    .dash-menu {
+      flex-direction: column;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-border);
+    }
+  }
+  .dash-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+    text-align: left;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .dash-item:hover {
+    color: var(--color-fg);
+  }
+  .dash-item[aria-current='true'] {
+    background: color-mix(in oklab, var(--color-accent) 12%, transparent);
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+  .dash-ico {
+    font-size: 0.75rem;
+    width: 1rem;
+    text-align: center;
+  }
+  .dash-main {
+    min-width: 0;
+    padding: 0.9rem;
+  }
+  .dash-ask {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.35rem 0.35rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+  }
+  .dash-ask:focus-within {
+    border-color: var(--color-accent);
+  }
+  .dash-spark {
+    color: var(--color-accent);
+  }
+  .dash-send {
+    padding: 0.35rem 0.8rem;
+    border-radius: 0.5rem;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+  .dash-chips {
+    scrollbar-width: none;
+  }
+  .dash-chip {
+    flex: none;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    font-size: 11px;
+    color: var(--color-muted);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .dash-chip:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .dash-answer {
+    margin: 0.75rem 0;
+    min-height: 2.5rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-fg);
+  }
+  .dash-card {
+    padding: 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    background: var(--color-bg);
+  }
+  .dash-card-title {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--color-muted);
+  }
+  .dash-board {
+    transition: opacity 0.3s, filter 0.3s;
+  }
+  .dash-board.is-loading {
+    opacity: 0.35;
+    filter: blur(3px);
+  }
+  .dash-pop {
+    animation: dash-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes dash-pop {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .dash-bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dash-pop { animation: none; }
+    .dash-bar-fill, .dash-board { transition: none; }
+  }
+</style>
+
+<script define:vars={{ views, ui }}>
+  const root = document.querySelector('[data-dash]');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((r) => setTimeout(r, still ? 0 : ms));
+  const $ = (sel) => root.querySelector(sel);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  let role = 'manager';
+  let current = -1;
+  let run = 0;
+
+  function kpi(k, i) {
+    const card = el('div', 'dash-card dash-pop');
+    card.style.animationDelay = `${i * 90}ms`;
+    card.append(el('p', 'dash-card-title', k.label));
+    card.append(el('p', 'mt-1 text-lg sm:text-xl font-semibold tracking-tight text-fg', role === 'manager' ? k.money : k.pct));
+    if (k.delta) card.append(el('p', `text-[10.5px] ${k.good ? 'text-success' : 'text-muted'}`, k.delta));
+    return card;
+  }
+
+  function drawLine(line) {
+    const card = $('[data-line-card]');
+    card.hidden = !line;
+    $('[data-charts]').style.gridTemplateColumns = line && window.innerWidth >= 640 ? '1.2fr 1fr' : '1fr';
+    if (!line) return;
+    $('[data-line-title]').textContent = line.title;
+    const max = Math.max(...line.points) * 1.1;
+    const min = Math.min(...line.points) * 0.85;
+    const pts = line.points.map((v, i) => [(i / (line.points.length - 1)) * 300, 105 - ((v - min) / (max - min)) * 100]);
+    const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('');
+    const path = $('[data-line]');
+    path.setAttribute('d', d);
+    $('[data-area]').setAttribute('d', `${d}L300 110L0 110Z`);
+    path.style.transition = 'none';
+    path.style.strokeDasharray = '1';
+    path.style.strokeDashoffset = still ? '0' : '1';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      path.style.transition = 'stroke-dashoffset 1.1s cubic-bezier(0.16,1,0.3,1)';
+      path.style.strokeDashoffset = '0';
+    }));
+    const labels = $('[data-line-labels]');
+    labels.replaceChildren(...line.labels.map((l, i) => el('span', i % 2 ? 'hidden sm:inline' : '', l)));
+  }
+
+  function drawBars(bars) {
+    $('[data-bars-title]').textContent = bars.title;
+    const list = $('[data-bars]');
+    list.replaceChildren(
+      ...bars.rows.map(([name, pct, money, share]) => {
+        const li = el('li', 'grid grid-cols-[6.5rem_1fr_3.6rem] items-center gap-2 text-[11px]');
+        const track = el('span', 'h-2 rounded-full bg-border/70 overflow-hidden');
+        const fill = el('span', 'dash-bar-fill');
+        fill.dataset.w = `${pct}%`;
+        track.append(fill);
+        li.append(el('span', 'truncate text-fg/90', name), track, el('span', 'text-right font-mono text-muted', role === 'manager' ? money : share));
+        return li;
+      }),
+    );
+    setTimeout(() => list.querySelectorAll('.dash-bar-fill').forEach((f, i) => setTimeout(() => (f.style.width = f.dataset.w), i * 80)), 60);
+  }
+
+  function drawTable(t) {
+    $('[data-table-title]').textContent = t.title;
+    $('[data-thead]').replaceChildren(...t.head.map((h, i) => el('th', `py-1 font-normal ${i ? 'text-right' : ''}`, h)));
+    $('[data-tbody]').replaceChildren(
+      ...t.rows.map((r, ri) => {
+        const tr = el('tr', 'border-t border-border dash-pop');
+        tr.style.animationDelay = `${200 + ri * 80}ms`;
+        r.forEach((c, i) => {
+          const hide = role === 'marketing' && t.moneyCols.includes(i);
+          tr.append(el('td', `py-1.5 ${i ? 'text-right font-mono' : 'text-fg'} ${hide ? 'text-muted' : ''}`, hide ? '••••' : c));
+        });
+        return tr;
+      }),
+    );
+  }
+
+  function render(i) {
+    const v = views[i];
+    root.querySelectorAll('[data-menu]').forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    $('[data-kpis]').replaceChildren(...v.kpis.map(kpi));
+    drawLine(v.line);
+    drawBars(v.bars);
+    drawTable(v.table);
+  }
+
+  async function typeInto(input, text, id) {
+    input.value = '';
+    for (const ch of text) {
+      if (id !== run) return;
+      input.value += ch;
+      await wait(16);
+    }
+  }
+
+  async function ask(i, typed) {
+    const id = ++run;
+    const input = $('input[name="q"]');
+    const answer = $('[data-answer]');
+    const board = $('[data-board]');
+    if (!typed) await typeInto(input, views[i].prompt, id);
+    if (id !== run) return;
+    answer.textContent = ui.thinking;
+    board.classList.add('is-loading');
+    await wait(750);
+    if (id !== run) return;
+    current = i;
+    render(i);
+    board.classList.remove('is-loading');
+    answer.textContent = role === 'marketing' && views[i].answerMkt ? views[i].answerMkt : views[i].answer;
+  }
+
+  const match = (text) => {
+    const t = text.toLowerCase();
+    const i = views.findIndex((v) => new RegExp(v.match).test(t));
+    return i < 0 ? 0 : i;
+  };
+
+  if (root) {
+    render(0);
+    current = 0;
+    root.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => ask(Number(b.dataset.chip))));
+    root.querySelectorAll('[data-menu]').forEach((b) => b.addEventListener('click', () => ask(Number(b.dataset.menu))));
+    $('[data-form]').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = e.target.q.value.trim();
+      if (text) ask(match(text), true);
+    });
+    root.querySelectorAll('[data-role]').forEach((b) =>
+      b.addEventListener('click', () => {
+        role = b.dataset.role;
+        root.querySelectorAll('[data-role]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        render(current);
+        if (current >= 0) $('[data-answer]').textContent = role === 'marketing' && views[current].answerMkt ? views[current].answerMkt : views[current].answer;
+      }),
+    );
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      ask(0);
+    }, { threshold: 0.4 });
+    io.observe(root);
+  }
+</script>

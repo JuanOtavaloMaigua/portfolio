@@ -84,7 +84,7 @@ const en: Dictionary = {
   serviceTeaser: {
     eyebrow: 'Service',
     title: 'Connect your ERP to AI',
-    text: 'Ask Perseo, Aspel, SAP Business One, QuickBooks Desktop or your own system questions in plain language, and build dashboards from Claude or ChatGPT. No system change.',
+    text: 'Ask in plain language for the dashboard you need and AI builds it from Perseo, Aspel, SAP Business One, QuickBooks Desktop or your own system. No waiting on a Power BI specialist.',
     cta: 'See the service',
   },
   projects: {
