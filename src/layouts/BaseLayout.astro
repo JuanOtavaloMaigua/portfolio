@@ -16,6 +16,9 @@ interface Props {
   noindex?: boolean;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | undefined;
+  /** Root-relative share image (1200×630). */
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
@@ -27,6 +30,8 @@ const {
   noindex = false,
   ogType = 'website',
   jsonLd,
+  image,
+  imageAlt,
 } = Astro.props;
 const t = getDictionary(locale);
 ---
@@ -65,6 +70,8 @@ const t = getDictionary(locale);
       noindex={noindex}
       ogType={ogType}
       jsonLd={jsonLd}
+      image={image}
+      imageAlt={imageAlt}
     />
   </head>
   <body class="min-h-dvh antialiased">

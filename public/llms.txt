@@ -2,9 +2,11 @@
 
 > Full stack engineer en Ecuador. Construyo ERPs a medida, trazabilidad RFID y conecto ERPs existentes a la inteligencia artificial (Claude, ChatGPT) con un MCP de solo lectura y permisos por persona.
 
-## Servicio: IA para tu ERP
+## Servicio: IA para tu ERP (dashboards con IA, alternativa a depender de Power BI)
 
-Conecto el ERP o sistema contable que la empresa ya usa a Claude o ChatGPT mediante un servidor MCP. El equipo hace preguntas en español sobre ventas, inventario y cartera y obtiene reportes y dashboards sin cambiar de sistema. La conexión es de solo lectura y cada persona ve solo lo que su rol permite. Caso en producción: una importadora textil en Ecuador con Perseo.
+Conecto el ERP o sistema contable que la empresa ya usa a Claude o ChatGPT. Cualquier persona del equipo pide en español el reporte o dashboard que necesita (ventas por mes y ciudad, productos sin stock, cartera vencida, vendedores contra su meta) y la IA lo arma en segundos con los datos reales. Resuelve el problema de herramientas como Power BI, donde cada dashboard nuevo depende de un especialista y cambiarlo toma días.
+
+Cómo funciona: un conector seguro (MCP) de solo lectura entre el ERP y la IA; permisos por persona (gerencia ve montos, marketing solo porcentajes y unidades); no hay que cambiar de ERP. Caso en producción: una importadora textil en Ecuador que factura con Perseo.
 
 - [Servicio IA para tu ERP](https://juanotavalo.dev/servicios/ia-para-tu-erp/)
 - [AI for your ERP (English)](https://juanotavalo.dev/en/services/ai-for-your-erp/)

@@ -19,15 +19,29 @@ const path = erpPath(erp.slug);
 const site = Astro.site ?? new URL(SITE.url);
 const note = erp.proven ? p.provenNote(erp.name) : p.reviewNote(erp.name);
 
+const pageUrl = new URL(localizePath(locale, path), site).href;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: p.title(erp.name),
-  serviceType: `${erp.name} to AI integration (MCP)`,
-  description: p.metaDescription(erp.name),
-  url: new URL(localizePath(locale, path), site).href,
-  provider: { '@type': 'Person', name: SITE.name, url: site.href },
-  isRelatedTo: { '@type': 'SoftwareApplication', name: erp.name },
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: p.title(erp.name),
+      serviceType: `${erp.name} to AI integration (MCP)`,
+      description: p.metaDescription(erp.name),
+      url: pageUrl,
+      image: new URL(`/og/erp/${erp.slug}-${locale}.jpg`, site).href,
+      provider: { '@type': 'Person', name: SITE.name, url: site.href },
+      isRelatedTo: { '@type': 'SoftwareApplication', name: erp.name },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: SITE.name, item: new URL(localizePath(locale), site).href },
+        { '@type': 'ListItem', position: 2, name: p.eyebrow, item: new URL(localizePath(locale, servicePath()), site).href },
+        { '@type': 'ListItem', position: 3, name: erp.name, item: pageUrl },
+      ],
+    },
+  ],
 };
 ---
 
@@ -37,6 +51,8 @@ const jsonLd = {
   description={p.metaDescription(erp.name)}
   path={path}
   jsonLd={jsonLd}
+  image={`/og/erp/${erp.slug}-${locale}.jpg`}
+  imageAlt={p.title(erp.name)}
 >
   <section class="container-page pt-16 pb-10 sm:pt-24" aria-labelledby="erp-title">
     <a href={localizePath(locale, servicePath())} class="font-mono text-xs tracking-wide text-accent uppercase">

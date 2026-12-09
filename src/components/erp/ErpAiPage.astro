@@ -43,7 +43,15 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout locale={locale} title={c.meta.title} description={c.meta.description} path={path} jsonLd={jsonLd}>
+<BaseLayout
+  locale={locale}
+  title={c.meta.title}
+  description={c.meta.description}
+  path={path}
+  jsonLd={jsonLd}
+  image={`/og/ia-para-tu-erp-${locale}.jpg`}
+  imageAlt={`${c.title} — ${c.eyebrow}`}
+>
   <section class="container-page pt-16 pb-10 sm:pt-24" aria-labelledby="erp-ai-title">
     <p class="font-mono text-xs tracking-wide text-accent uppercase">{c.eyebrow}</p>
     <h1 id="erp-ai-title" class="mt-2 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{c.title}</h1>

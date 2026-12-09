@@ -10,6 +10,7 @@ interface Props {
   path?: LocalizedPath;
   /** Absolute or root-relative image path. */
   image?: string;
+  imageAlt?: string;
   /** Set false for pages that only exist in one locale (e.g. 404). */
   alternates?: boolean;
   noindex?: boolean;
@@ -24,6 +25,7 @@ const {
   locale,
   path = '',
   image = SITE.ogImage,
+  imageAlt,
   alternates = true,
   noindex = false,
   ogType = 'website',
@@ -34,6 +36,8 @@ const site = Astro.site ?? new URL(SITE.url);
 const canonical = new URL(localizePath(locale, path), site).href;
 const imageUrl = new URL(image, site).href;
 const ogLocale = LOCALE_TAGS[locale].og;
+const imageType = image.endsWith('.png') ? 'image/png' : 'image/jpeg';
+const alt = imageAlt ?? title;
 const ogAlternateLocales = LOCALES.filter((l) => l !== locale).map((l) => LOCALE_TAGS[l].og);
 
 const personJsonLd = {
@@ -57,7 +61,7 @@ const personJsonLd = {
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex" />}
+{noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
 
 {
   alternates && (
@@ -76,9 +80,10 @@ const personJsonLd = {
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
+<meta property="og:image:type" content={imageType} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={title} />
+<meta property="og:image:alt" content={alt} />
 <meta property="og:locale" content={ogLocale} />
 {ogAlternateLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
 
@@ -86,6 +91,7 @@ const personJsonLd = {
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={alt} />
 
 <script type="application/ld+json" is:inline set:html={JSON.stringify(personJsonLd)} />
 {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />}
