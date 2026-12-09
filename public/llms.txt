@@ -1,0 +1,37 @@
+# Juan Otavalo — juanotavalo.dev
+
+> Full stack engineer en Ecuador. Construyo ERPs a medida, trazabilidad RFID y conecto ERPs existentes a la inteligencia artificial (Claude, ChatGPT) con un MCP de solo lectura y permisos por persona.
+
+## Servicio: IA para tu ERP
+
+Conecto el ERP o sistema contable que la empresa ya usa a Claude o ChatGPT mediante un servidor MCP. El equipo hace preguntas en español sobre ventas, inventario y cartera y obtiene reportes y dashboards sin cambiar de sistema. La conexión es de solo lectura y cada persona ve solo lo que su rol permite. Caso en producción: una importadora textil en Ecuador con Perseo.
+
+- [Servicio IA para tu ERP](https://juanotavalo.dev/servicios/ia-para-tu-erp/)
+- [AI for your ERP (English)](https://juanotavalo.dev/en/services/ai-for-your-erp/)
+
+## Sistemas que puedo conectar
+
+- [IA para Perseo](https://juanotavalo.dev/servicios/ia-para-tu-erp/perseo/)
+- [IA para Mónica](https://juanotavalo.dev/servicios/ia-para-tu-erp/monica/)
+- [IA para Contífico](https://juanotavalo.dev/servicios/ia-para-tu-erp/contifico/)
+- [IA para Latinium](https://juanotavalo.dev/servicios/ia-para-tu-erp/latinium/)
+- [IA para SAFI](https://juanotavalo.dev/servicios/ia-para-tu-erp/safi/)
+- [IA para DynamoPymes](https://juanotavalo.dev/servicios/ia-para-tu-erp/dynamopymes/)
+- [IA para Aspel SAE](https://juanotavalo.dev/servicios/ia-para-tu-erp/aspel-sae/)
+- [IA para CONTPAQi](https://juanotavalo.dev/servicios/ia-para-tu-erp/contpaqi/)
+- [IA para Microsip](https://juanotavalo.dev/servicios/ia-para-tu-erp/microsip/)
+- [IA para World Office](https://juanotavalo.dev/servicios/ia-para-tu-erp/world-office/)
+- [IA para Helisa](https://juanotavalo.dev/servicios/ia-para-tu-erp/helisa/)
+- [IA para Siigo](https://juanotavalo.dev/servicios/ia-para-tu-erp/siigo/)
+- [IA para Tango Gestión](https://juanotavalo.dev/servicios/ia-para-tu-erp/tango-gestion/)
+- [IA para SAP Business One](https://juanotavalo.dev/servicios/ia-para-tu-erp/sap-business-one/)
+- [IA para Microsoft Dynamics NAV](https://juanotavalo.dev/servicios/ia-para-tu-erp/dynamics-nav/)
+- [IA para Sage 50](https://juanotavalo.dev/servicios/ia-para-tu-erp/sage-50/)
+- [IA para QuickBooks Desktop](https://juanotavalo.dev/servicios/ia-para-tu-erp/quickbooks-desktop/)
+- [IA para Odoo](https://juanotavalo.dev/servicios/ia-para-tu-erp/odoo/)
+- [IA para sistemas propios en FoxPro, Access o Excel](https://juanotavalo.dev/servicios/ia-para-tu-erp/sistema-propio/)
+
+## Otros enlaces
+
+- [Makila, software de inventario y ventas para importadores y pymes](https://makila.io)
+- Contacto: juanotavalomaigua@gmail.com · WhatsApp +593 98 478 7185

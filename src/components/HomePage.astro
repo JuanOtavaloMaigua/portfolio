@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/Hero.astro';
 import Projects from '@/components/Projects.astro';
+import ServiceTeaser from '@/components/ServiceTeaser.astro';
 import Experience from '@/components/Experience.astro';
 import Process from '@/components/Process.astro';
 import Stack from '@/components/Stack.astro';
@@ -20,6 +21,7 @@ const t = getDictionary(locale);
 
 <BaseLayout locale={locale} title={t.meta.title} description={t.meta.description}>
   <Hero locale={locale} />
+  <ServiceTeaser locale={locale} />
   <WeaveDivider id="1" />
   <Projects locale={locale} />
   <WeaveDivider id="2" />

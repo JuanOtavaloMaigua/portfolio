@@ -1,0 +1,173 @@
+---
+import { getErpAiCopy } from '@/data/erp-ai-copy';
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = getErpAiCopy(locale).demo;
+
+/** Sample rows: invented products and amounts, same order for both roles. */
+const rows = [
+  { name: locale === 'es' ? 'Tela jersey' : 'Jersey fabric', usd: 12480, share: 18 },
+  { name: locale === 'es' ? 'Gabardina' : 'Gabardine', usd: 9860, share: 14 },
+  { name: locale === 'es' ? 'Lino' : 'Linen', usd: 7320, share: 11 },
+  { name: locale === 'es' ? 'Polar' : 'Fleece', usd: 5940, share: 9 },
+  { name: 'Denim', usd: 4210, share: 6 },
+];
+const max = { usd: rows[0].usd, share: rows[0].share };
+const money = new Intl.NumberFormat(locale === 'es' ? 'es-EC' : 'en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+---
+
+<figure class="erp-demo rounded-xl border border-border bg-surface/60 p-4 sm:p-5" data-erp-demo>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <figcaption class="text-sm font-medium text-fg">{c.title}</figcaption>
+    <div class="flex items-center gap-2" role="group" aria-label={c.roleLabel}>
+      <span class="font-mono text-xs text-muted">{c.roleLabel}</span>
+      <button type="button" class="erp-role" data-role="manager" aria-pressed="true">{c.roles.manager}</button>
+      <button type="button" class="erp-role" data-role="marketing" aria-pressed="false">{c.roles.marketing}</button>
+    </div>
+  </div>
+
+  <div class="mt-4 space-y-3" aria-live="polite">
+    <p class="erp-bubble erp-bubble-user ml-auto" data-question data-text={c.question}></p>
+
+    <div class="erp-bubble erp-bubble-ai" data-answer-box hidden>
+      <p data-answer data-manager={c.answer.manager} data-marketing={c.answer.marketing}></p>
+      <div class="mt-3 rounded-lg border border-border bg-bg p-3" data-chart hidden>
+        <p class="font-mono text-xs text-muted" data-chart-title data-manager={c.chartTitle.manager} data-marketing={c.chartTitle.marketing}></p>
+        <ul class="mt-2 space-y-1.5">
+          {
+            rows.map((row) => (
+              <li class="grid grid-cols-[6.5rem_1fr_4.5rem] items-center gap-2 text-xs">
+                <span class="truncate text-fg/90">{row.name}</span>
+                <span class="h-2.5 overflow-hidden rounded-full bg-border/60">
+                  <span
+                    class="erp-bar block h-full rounded-full bg-accent"
+                    data-manager={`${Math.round((row.usd / max.usd) * 100)}%`}
+                    data-marketing={`${Math.round((row.share / max.share) * 100)}%`}
+                  />
+                </span>
+                <span class="text-right font-mono text-muted" data-manager={money.format(row.usd)} data-marketing={`${row.share}%`} data-value />
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4 flex items-center justify-between gap-3">
+    <p class="text-xs text-muted">{c.note}</p>
+    <button type="button" class="link shrink-0 font-mono text-xs" data-replay>{c.replay}</button>
+  </div>
+</figure>
+
+<style>
+  .erp-role {
+    min-height: 2rem;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .erp-role[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .erp-bubble {
+    max-width: 34rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .erp-bubble-user {
+    width: fit-content;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-bottom-right-radius: 0.25rem;
+  }
+  .erp-bubble-ai {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-bottom-left-radius: 0.25rem;
+  }
+  .erp-bar {
+    width: 0;
+    transition: width 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .erp-bar {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  async function typeInto(el: HTMLElement, text: string) {
+    el.textContent = '';
+    if (reduced()) return void (el.textContent = text);
+    for (const ch of text) {
+      el.textContent += ch;
+      await wait(18);
+    }
+  }
+
+  function applyRole(root: HTMLElement, role: string) {
+    root.querySelectorAll<HTMLElement>('[data-value],[data-chart-title]').forEach((el) => {
+      el.textContent = el.dataset[role] ?? '';
+    });
+    root.querySelectorAll<HTMLElement>('.erp-bar').forEach((el) => (el.style.width = '0'));
+  }
+
+  async function play(root: HTMLElement, role: string, token: { id: number }) {
+    const id = ++token.id;
+    const question = root.querySelector<HTMLElement>('[data-question]')!;
+    const box = root.querySelector<HTMLElement>('[data-answer-box]')!;
+    const answer = root.querySelector<HTMLElement>('[data-answer]')!;
+    const chart = root.querySelector<HTMLElement>('[data-chart]')!;
+    box.hidden = true;
+    chart.hidden = true;
+    applyRole(root, role);
+    await typeInto(question, question.dataset.text ?? '');
+    await wait(reduced() ? 0 : 450);
+    if (id !== token.id) return;
+    box.hidden = false;
+    await typeInto(answer, answer.dataset[role] ?? '');
+    if (id !== token.id) return;
+    chart.hidden = false;
+    await wait(60);
+    root.querySelectorAll<HTMLElement>('.erp-bar').forEach((el) => (el.style.width = el.dataset[role] ?? '0'));
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-erp-demo]').forEach((root) => {
+    const token = { id: 0 };
+    let role = 'manager';
+    const buttons = root.querySelectorAll<HTMLButtonElement>('.erp-role');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        role = btn.dataset.role ?? 'manager';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        play(root, role, token);
+      }),
+    );
+    root.querySelector('[data-replay]')?.addEventListener('click', () => play(root, role, token));
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      play(root, role, token);
+    });
+    io.observe(root);
+  });
+</script>

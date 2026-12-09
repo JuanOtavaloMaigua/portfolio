@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ErpChatDemo from '@/components/erp/ErpChatDemo.astro';
+import ErpGrid from '@/components/erp/ErpGrid.astro';
+import { getErpAiCopy } from '@/data/erp-ai-copy';
+import { KIND_LABELS, erpPath, servicePath, type Erp } from '@/data/erps';
+import { SITE, whatsappUrl } from '@/config/site';
+import { localizePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  erp: Erp;
+}
+
+const { locale, erp } = Astro.props;
+const c = getErpAiCopy(locale);
+const p = c.erpPage;
+const path = erpPath(erp.slug);
+const site = Astro.site ?? new URL(SITE.url);
+const note = erp.proven ? p.provenNote(erp.name) : p.reviewNote(erp.name);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: p.title(erp.name),
+  serviceType: `${erp.name} to AI integration (MCP)`,
+  description: p.metaDescription(erp.name),
+  url: new URL(localizePath(locale, path), site).href,
+  provider: { '@type': 'Person', name: SITE.name, url: site.href },
+  isRelatedTo: { '@type': 'SoftwareApplication', name: erp.name },
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={p.metaTitle(erp.name)}
+  description={p.metaDescription(erp.name)}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <section class="container-page pt-16 pb-10 sm:pt-24" aria-labelledby="erp-title">
+    <a href={localizePath(locale, servicePath())} class="font-mono text-xs tracking-wide text-accent uppercase">
+      {p.eyebrow}
+    </a>
+    <h1 id="erp-title" class="mt-2 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{p.title(erp.name)}</h1>
+    <p class="mt-4 text-lg text-muted">{p.lead(erp.name)}</p>
+    <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+      <div><dt class="font-mono text-xs text-muted">{p.region}</dt><dd class="text-fg">{erp.region[locale]}</dd></div>
+      <div><dt class="font-mono text-xs text-muted">{p.kind}</dt><dd class="text-fg">{KIND_LABELS[locale][erp.kind]}</dd></div>
+    </dl>
+    <p class:list={['mt-6 text-sm', erp.proven ? 'story-entry text-fg' : 'text-muted']}>{note}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={whatsappUrl(p.whatsappMessage(erp.name))} target="_blank" rel="noopener">{c.ctaPrimary}</a>
+      <a class="btn btn-secondary" href={localizePath(locale, servicePath())}>{p.back}</a>
+    </div>
+  </section>
+
+  <section class="container-page pb-12">
+    <ErpChatDemo locale={locale} />
+  </section>
+
+  <section class="container-page reveal py-12" aria-labelledby="questions-title">
+    <h2 id="questions-title" class="text-2xl font-semibold tracking-tight text-fg">{p.questionsTitle(erp.name)}</h2>
+    <ul class="mt-6 space-y-2">
+      {p.questions.map((q) => <li class="rounded-lg border border-border px-4 py-3 text-sm text-fg/90">“{q}”</li>)}
+    </ul>
+  </section>
+
+  <section class="container-page reveal py-12" aria-labelledby="how-title">
+    <h2 id="how-title" class="text-2xl font-semibold tracking-tight text-fg">{c.how.title}</h2>
+    <ol class="mt-6 space-y-4 text-sm">
+      {
+        c.how.steps.map((step, i) => (
+          <li>
+            <span class="font-mono text-accent">{i + 1}.</span> <span class="font-medium text-fg">{step.title}.</span>{' '}
+            <span class="text-muted">{step.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container-page reveal py-12" aria-labelledby="others-title">
+    <h2 id="others-title" class="text-2xl font-semibold tracking-tight text-fg">{p.others}</h2>
+    <div class="mt-6">
+      <ErpGrid locale={locale} exclude={erp.slug} />
+    </div>
+  </section>
+</BaseLayout>

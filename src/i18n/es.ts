@@ -19,6 +19,7 @@ const es = {
     home: 'Juan Otavalo, inicio',
   },
   nav: {
+    services: 'IA para tu ERP',
     projects: 'Proyectos',
     experience: 'Experiencia',
     contact: 'Contacto',
@@ -77,6 +78,12 @@ const es = {
         },
       },
     },
+  },
+  serviceTeaser: {
+    eyebrow: 'Servicio',
+    title: 'Conecta tu ERP a la IA',
+    text: 'Pregúntale a Perseo, Mónica, Contífico, Aspel, SAP Business One o tu sistema propio en español, y arma dashboards desde Claude o ChatGPT. Sin cambiar de sistema.',
+    cta: 'Ver el servicio',
   },
   projects: {
     eyebrow: '01 · Proyectos',

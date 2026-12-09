@@ -1,0 +1,118 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ErpChatDemo from '@/components/erp/ErpChatDemo.astro';
+import ErpGrid from '@/components/erp/ErpGrid.astro';
+import { getErpAiCopy } from '@/data/erp-ai-copy';
+import { ERPS, servicePath } from '@/data/erps';
+import { SITE, whatsappUrl } from '@/config/site';
+import { localizePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = getErpAiCopy(locale);
+const path = servicePath();
+const site = Astro.site ?? new URL(SITE.url);
+const url = new URL(localizePath(locale, path), site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: c.title,
+      serviceType: 'ERP to AI integration (MCP)',
+      description: c.meta.description,
+      url,
+      provider: { '@type': 'Person', name: SITE.name, url: site.href },
+      areaServed: ['EC', 'Latin America'],
+      audience: { '@type': 'BusinessAudience', name: 'SMEs' },
+      isRelatedTo: ERPS.map((erp) => ({ '@type': 'SoftwareApplication', name: erp.name })),
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: c.faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout locale={locale} title={c.meta.title} description={c.meta.description} path={path} jsonLd={jsonLd}>
+  <section class="container-page pt-16 pb-10 sm:pt-24" aria-labelledby="erp-ai-title">
+    <p class="font-mono text-xs tracking-wide text-accent uppercase">{c.eyebrow}</p>
+    <h1 id="erp-ai-title" class="mt-2 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{c.title}</h1>
+    <p class="mt-4 text-lg text-muted">{c.lead}</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={whatsappUrl(c.whatsappMessage)} target="_blank" rel="noopener">{c.ctaPrimary}</a>
+      <a class="btn btn-secondary" href="#erps">{c.ctaSecondary}</a>
+    </div>
+  </section>
+
+  <section class="container-page pb-16">
+    <ErpChatDemo locale={locale} />
+  </section>
+
+  <section class="container-page reveal py-12" aria-labelledby="how-title">
+    <h2 id="how-title" class="text-2xl font-semibold tracking-tight text-fg">{c.how.title}</h2>
+    <ol class="mt-8 space-y-6">
+      {
+        c.how.steps.map((step, i) => (
+          <li class="grid grid-cols-[2.5rem_1fr] gap-4">
+            <span class="flex size-10 items-center justify-center rounded-full border border-border font-mono text-sm text-accent">
+              {i + 1}
+            </span>
+            <div>
+              <h3 class="font-medium text-fg">{step.title}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-muted">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container-page reveal py-12" aria-labelledby="case-title">
+    <div class="story-entry">
+      <p class="story-badge">{c.case.eyebrow}</p>
+      <h2 id="case-title" class="text-xl font-semibold tracking-tight text-fg">{c.case.title}</h2>
+      <p class="mt-3 text-sm leading-relaxed text-fg/90">{c.case.body}</p>
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        {c.case.points.map((point) => <li class="badge">{point}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="erps" class="container-page reveal py-12" aria-labelledby="erps-title">
+    <h2 id="erps-title" class="text-2xl font-semibold tracking-tight text-fg">{c.erps.title}</h2>
+    <p class="mt-3 text-muted">{c.erps.intro}</p>
+    <div class="mt-8">
+      <ErpGrid locale={locale} />
+    </div>
+  </section>
+
+  <section class="container-page reveal py-12" aria-labelledby="faq-title">
+    <h2 id="faq-title" class="text-2xl font-semibold tracking-tight text-fg">{c.faq.title}</h2>
+    <dl class="mt-6 divide-y divide-border border-y border-border">
+      {
+        c.faq.items.map((item) => (
+          <div class="py-4">
+            <dt class="font-medium text-fg">{item.q}</dt>
+            <dd class="mt-1 text-sm leading-relaxed text-muted">{item.a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="container-page py-16" aria-labelledby="erp-cta-title">
+    <h2 id="erp-cta-title" class="text-2xl font-semibold tracking-tight text-fg">{c.cta.title}</h2>
+    <p class="mt-3 text-muted">{c.cta.text}</p>
+    <a class="btn btn-primary mt-6" href={whatsappUrl(c.whatsappMessage)} target="_blank" rel="noopener">{c.ctaPrimary}</a>
+  </section>
+</BaseLayout>

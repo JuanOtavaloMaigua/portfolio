@@ -21,6 +21,7 @@ const en: Dictionary = {
     home: 'Juan Otavalo, home',
   },
   nav: {
+    services: 'AI for your ERP',
     projects: 'Projects',
     experience: 'Experience',
     contact: 'Contact',
@@ -79,6 +80,12 @@ const en: Dictionary = {
         },
       },
     },
+  },
+  serviceTeaser: {
+    eyebrow: 'Service',
+    title: 'Connect your ERP to AI',
+    text: 'Ask Perseo, Aspel, SAP Business One, QuickBooks Desktop or your own system questions in plain language, and build dashboards from Claude or ChatGPT. No system change.',
+    cta: 'See the service',
   },
   projects: {
     eyebrow: '01 · Projects',

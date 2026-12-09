@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import ErpLandingPage from '@/components/erp/ErpLandingPage.astro';
+import { ERPS } from '@/data/erps';
+
+export const getStaticPaths = (() => ERPS.map((erp) => ({ params: { erp: erp.slug }, props: { erp } }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { erp } = Astro.props;
+---
+
+<ErpLandingPage locale="es" erp={erp} />

@@ -1,0 +1,22 @@
+---
+import { getDictionary, localizePath, type Locale } from '@/i18n';
+import { servicePath } from '@/data/erps';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale).serviceTeaser;
+---
+
+<section class="container-page reveal py-10" aria-labelledby="service-teaser-title">
+  <div class="story-entry">
+    <p class="story-badge">{t.eyebrow}</p>
+    <h2 id="service-teaser-title" class="text-xl font-semibold tracking-tight text-fg">{t.title}</h2>
+    <p class="mt-2 text-sm leading-relaxed text-fg/90">{t.text}</p>
+    <a href={localizePath(locale, servicePath())} class="story-cta mt-4">
+      {t.cta} <span class="story-cta-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

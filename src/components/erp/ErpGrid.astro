@@ -1,0 +1,36 @@
+---
+import { ERPS, KIND_LABELS, erpPath } from '@/data/erps';
+import { getErpAiCopy } from '@/data/erp-ai-copy';
+import { localizePath, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+  /** Slug to leave out, e.g. the ERP whose page is being shown. */
+  exclude?: string;
+}
+
+const { locale, exclude } = Astro.props;
+const c = getErpAiCopy(locale);
+const erps = ERPS.filter((erp) => erp.slug !== exclude);
+---
+
+<ul class="grid gap-2 sm:grid-cols-2">
+  {
+    erps.map((erp) => (
+      <li>
+        <a
+          href={localizePath(locale, erpPath(erp.slug))}
+          class="flex h-full flex-col rounded-lg border border-border px-4 py-3 transition-colors hover:border-accent"
+        >
+          <span class="flex items-center justify-between gap-2">
+            <span class="font-medium text-fg">{erp.name}</span>
+            {erp.proven && <span class="badge border-success/40 text-fg">{c.erps.proven}</span>}
+          </span>
+          <span class="mt-1 font-mono text-xs text-muted">
+            {erp.region[locale]} · {KIND_LABELS[locale][erp.kind]}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

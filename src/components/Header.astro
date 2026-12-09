@@ -3,6 +3,7 @@ import ThemeToggle from '@/components/ThemeToggle.astro';
 import LanguageSwitcher from '@/components/LanguageSwitcher.astro';
 import { getDictionary, localizePath, type Locale, type LocalizedPath } from '@/i18n';
 import { SITE } from '@/config/site';
+import { servicePath } from '@/data/erps';
 
 interface Props {
   locale: Locale;
@@ -14,6 +15,7 @@ const t = getDictionary(locale);
 const home = localizePath(locale);
 
 const links = [
+  { href: localizePath(locale, servicePath()), label: t.nav.services },
   { href: `${home}#projects`, label: t.nav.projects },
   { href: `${home}#experience`, label: t.nav.experience },
   { href: `${home}#contact`, label: t.nav.contact },
