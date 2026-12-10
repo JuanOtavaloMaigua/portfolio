@@ -33,6 +33,13 @@ Cómo funciona: un conector seguro (MCP) de solo lectura entre el ERP y la IA; p
 - [IA para Odoo](https://juanotavalo.dev/servicios/ia-para-tu-erp/odoo/)
 - [IA para sistemas propios en FoxPro, Access o Excel](https://juanotavalo.dev/servicios/ia-para-tu-erp/sistema-propio/)
 
+## Proyecto destacado: Makila
+
+ERP para importadores y negocios textiles que construí: etiquetado por unidad con código de barras o RFID (Zebra), producción y maquila, inventario y transferencias entre locales, punto de venta con cierre de caja por local y permisos por persona. Varias empresas textiles lo usan en producción.
+
+- [Historia del proyecto Makila](https://juanotavalo.dev/trabajo/freelance/)
+- [makila.io](https://makila.io)
+
 ## Otros enlaces
 
 - [Makila, software de inventario y ventas para importadores y pymes](https://makila.io)

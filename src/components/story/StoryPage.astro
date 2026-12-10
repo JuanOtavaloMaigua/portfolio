@@ -50,7 +50,7 @@ const jsonLd = {
   url,
   mainEntityOfPage: url,
   inLanguage: LOCALE_TAGS[locale].html,
-  image: new URL(SITE.ogImage, site).href,
+  image: new URL(story.image ?? SITE.ogImage, site).href,
   author: { '@type': 'Person', name: SITE.name, url: new URL(home, site).href, jobTitle: SITE.jobTitle },
   about: { '@type': 'Organization', name: data.company },
   keywords: story.stack.join(', '),
@@ -66,6 +66,8 @@ const jsonLd = {
   alternates={hasCounterpart}
   ogType="article"
   jsonLd={jsonLd}
+  image={story.image}
+  imageAlt={story.title}
 >
   <article aria-labelledby="story-title">
     <header class="container-page pt-10 pb-12 sm:pt-14 sm:pb-16">
@@ -79,6 +81,13 @@ const jsonLd = {
         {story.title}
       </h1>
       <p class="mt-4 text-lg leading-relaxed text-muted">{story.summary}</p>
+      {
+        story.link && (
+          <a href={story.link.href} target="_blank" rel="noopener" class="btn btn-primary mt-6">
+            {story.link.label} ↗
+          </a>
+        )
+      }
       <dl class="mt-8 space-y-3 font-mono text-xs">
         <div class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3">
           <dt class="text-muted">{t.story.role}</dt>

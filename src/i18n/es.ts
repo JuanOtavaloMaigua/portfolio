@@ -98,6 +98,8 @@ const es = {
       production: 'En producción',
       development: 'En desarrollo',
     },
+    story: 'Ver la historia',
+    visit: 'Visitar',
   },
   experience: {
     eyebrow: '02 · Experiencia',
@@ -216,6 +218,26 @@ const es = {
         aria: 'Diagrama: plantas de alimento para pollos, cerdos, perros y caballos, cada una con sus recetas, conectadas a un mismo dashboard.',
         plants: ['Pollos', 'Cerdos', 'Perros', 'Caballos'],
         dashboard: 'Dashboard',
+      },
+      makila: {
+        flow: {
+          aria: 'Diagrama: un contenedor llega de China, cada unidad se etiqueta con código de barras o RFID, pasa por bodega y por la maquila con cosedoras, se reparte a locales y ferias, y se vende con la caja cuadrada.',
+          icons: ['01', '02', '03', '04', '05', '06', '07'],
+          steps: ['Contenedor', 'Etiqueta', 'Bodega', 'Maquila', 'Locales', 'Ferias', 'Caja'],
+          caption: 'Una sola trazabilidad, del contenedor a la venta',
+        },
+        inventory: {
+          aria: 'Pantalla real de Inventario en Makila: pestañas de kardex y transferencias, filtro por almacén y una tabla donde cada prenda tiene su código y código de barras.',
+          callouts: ['Kardex y transferencias', 'Stock por almacén', 'Código único por prenda'],
+        },
+        pos: {
+          aria: 'Pantalla real del punto de venta en Makila: apertura de caja con caja chica y cierres de caja por local con cobrado, gastos y diferencia.',
+          callouts: ['Apertura de caja', 'Cierre de caja por local', 'Sobrante o faltante'],
+        },
+        stores: {
+          aria: 'Pantalla real de Administración en Makila: alta de almacenes y ferias móviles, lista de locales y pestañas de accesos y cajas.',
+          callouts: ['Locales y ferias móviles', 'Todos los almacenes', 'Accesos y cajas'],
+        },
       },
     },
   },

@@ -100,6 +100,8 @@ const en: Dictionary = {
       production: 'In production',
       development: 'In development',
     },
+    story: 'Read the story',
+    visit: 'Visit',
   },
   experience: {
     eyebrow: '02 · Experience',
@@ -218,6 +220,26 @@ const en: Dictionary = {
         aria: 'Diagram: feed plants for poultry, pigs, dogs and horses, each with its own recipes, connected to one shared dashboard.',
         plants: ['Poultry', 'Pigs', 'Dogs', 'Horses'],
         dashboard: 'Dashboard',
+      },
+      makila: {
+        flow: {
+          aria: 'Diagram: a container arrives from China, each unit gets a barcode or RFID label, goes through the warehouse and outsourced sewing, is distributed to stores and fairs, and is sold with a balanced cash register.',
+          icons: ['01', '02', '03', '04', '05', '06', '07'],
+          steps: ['Container', 'Label', 'Warehouse', 'Sewing', 'Stores', 'Fairs', 'Register'],
+          caption: 'One trace, from container to sale',
+        },
+        inventory: {
+          aria: 'Real Makila Inventory screen: stock ledger and transfer tabs, a warehouse filter and a table where each garment has its own code and barcode.',
+          callouts: ['Stock ledger and transfers', 'Stock per warehouse', 'Unique code per garment'],
+        },
+        pos: {
+          aria: 'Real Makila point-of-sale screen: opening a register with petty cash and register closings per store with collected, expenses and difference.',
+          callouts: ['Open the register', 'Closing per store', 'Over or short'],
+        },
+        stores: {
+          aria: 'Real Makila Administration screen: adding warehouses and mobile fairs, the list of stores and the access and register tabs.',
+          callouts: ['Stores and mobile fairs', 'Every warehouse', 'Access and registers'],
+        },
       },
     },
   },

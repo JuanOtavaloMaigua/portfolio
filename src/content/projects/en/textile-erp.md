@@ -1,5 +1,5 @@
 ---
-title: "ERP for textile manufacturing"
+title: "Makila · ERP for textile manufacturing"
 context: "Textile manufacturer with two stores and a warehouse."
 problem: "Inventory and production lacked real-time traceability; unloading containers was slow and manual."
 solution: "Django and React/TypeScript ERP covering inventory, production tracking and Zebra RFID printer integration."
@@ -8,4 +8,6 @@ tech: ["Django", "React", "TypeScript", "PostgreSQL", "RFID Zebra"]
 status: "production"
 order: 1
 featured: true
+url: "https://makila.io"
+story: "freelance"
 ---

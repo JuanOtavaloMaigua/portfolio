@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { getDictionary, type Locale } from '@/i18n';
+import { getDictionary, localizePath, storyPaths, type Locale } from '@/i18n';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -9,7 +9,8 @@ interface Props {
 
 const { project, locale } = Astro.props;
 const t = getDictionary(locale);
-const { title, context, problem, solution, result, tech, status, client } = project.data;
+const { title, context, problem, solution, result, tech, status, client, url, story } = project.data;
+const host = url ? new URL(url).host : undefined;
 const isProduction = status === 'production';
 
 const steps = [
@@ -54,4 +55,22 @@ const steps = [
   <ul class="mt-5 flex flex-wrap gap-1.5" aria-label={t.projects.tech}>
     {tech.map((name) => <li class="badge">{name}</li>)}
   </ul>
+
+  {
+    (story || url) && (
+      <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4">
+        {story && (
+          <a href={localizePath(locale, storyPaths(story))} class="story-cta">
+            {t.projects.story} <span class="sr-only">: {title}</span>
+            <span class="story-cta-arrow" aria-hidden="true">→</span>
+          </a>
+        )}
+        {url && (
+          <a href={url} target="_blank" rel="noopener" class="link inline-flex min-h-11 items-center font-mono text-sm">
+            {t.projects.visit} {host} ↗
+          </a>
+        )}
+      </div>
+    )
+  }
 </article>

@@ -20,11 +20,25 @@ const projects = defineCollection({
     featured: z.boolean().default(true),
     /** Optional client name, only rendered when set. */
     client: z.string().optional(),
+    /** Optional public product URL. */
+    url: z.string().url().optional(),
+    /** Optional experience entry slug whose story tells this project. */
+    story: z.string().optional(),
   }),
 });
 
 /** Keys of the animated diagrams available to story blocks (see src/components/story/visuals). */
-export const STORY_VISUALS = ['machines', 'recipes', 'pipeline', 'command', 'tenants'] as const;
+export const STORY_VISUALS = [
+  'machines',
+  'recipes',
+  'pipeline',
+  'command',
+  'tenants',
+  'makila-flow',
+  'makila-inventory',
+  'makila-pos',
+  'makila-stores',
+] as const;
 
 /**
  * Optional case study ("story") for an experience entry. When present, the entry gets
@@ -38,6 +52,10 @@ const story = z.object({
   summary: z.string().max(200),
   industry: z.string(),
   stack: z.array(z.string()).min(1),
+  /** Optional public link to the product, shown under the summary. */
+  link: z.object({ label: z.string(), href: z.string().url() }).optional(),
+  /** Optional root-relative share image (1200×630). */
+  image: z.string().optional(),
   blocks: z
     .array(
       z.object({
