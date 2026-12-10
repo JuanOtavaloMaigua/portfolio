@@ -99,6 +99,7 @@ const es = {
       development: 'En desarrollo',
     },
     story: 'Ver la historia',
+    preview: 'Vista previa:',
     visit: 'Visitar',
   },
   experience: {
@@ -175,6 +176,11 @@ const es = {
     location: 'Ubicación',
     stack: 'Stack',
     storyLabel: 'Historia',
+    dashboards: {
+      eyebrow: 'Menú IA',
+      title: 'Dashboards de ejemplo',
+      text: 'Así se ven los dashboards que arma la IA con los datos unidos. Cifras de ejemplo: cambia de menú y de rol para ver cómo cambia lo que cada uno puede ver.',
+    },
     technical: {
       eyebrow: 'Para reclutadores',
       title: 'Detalles técnicos',
@@ -237,6 +243,51 @@ const es = {
         stores: {
           aria: 'Pantalla real de Administración en Makila: alta de almacenes y ferias móviles, lista de locales y pestañas de accesos y cajas.',
           callouts: ['Locales y ferias móviles', 'Todos los almacenes', 'Accesos y cajas'],
+        },
+      },
+      kentex: {
+        sync: {
+          aria: 'Diagrama: un cron trae los datos de la API de Perseo a una copia en PostgreSQL; una segunda base de operaciones guarda traslados, etiquetas y tomas físicas RFID y se cruza con la copia; la app web lee de ambas.',
+          nodes: ['Perseo API', 'Cron', 'Copia Perseo', 'App web', 'RFID', 'Traslados', 'Etiquetas', 'Operaciones'],
+          caption: 'Antes: hasta 10 min por consulta · Ahora: se lee de la copia',
+        },
+        crmFlow: {
+          aria: 'Diagrama: los mensajes de Facebook, Instagram y WhatsApp llegan a Chatwoot; un agente de IA con modelos de OpenRouter responde con datos de la copia de Perseo y del etiquetado, y cada conversación entra a su embudo.',
+          nodes: ['Facebook · IG', 'WhatsApp', 'Chatwoot', 'Agente IA', 'OpenRouter', 'Copia Perseo', 'Etiquetado', 'Embudos'],
+          caption: 'Cada mensaje llega al embudo correcto, con su contexto',
+        },
+        aiFlow: {
+          aria: 'Diagrama: la copia de Perseo, el etiquetado, Planka y las redes sociales se conectan con MCP propios a un agente de IA que arma dashboards.',
+          nodes: ['Copia Perseo', 'Etiquetado', 'Planka', 'Redes', 'MCP propios', 'Agente IA', 'Dashboards'],
+          caption: 'Los datos de todo el negocio, unidos en un solo chat',
+        },
+        rfid: {
+          aria: 'Pantalla real de Toma física: reporte de un almacén con tiempo de escaneo, prendas encontradas y no encontradas, y el detalle código por código.',
+          callouts: ['Todo el inventario', 'Encontrado y no encontrado', 'Código por código'],
+        },
+        analytics: {
+          aria: 'Pantalla de Analítica con cifras de ejemplo: filtros por línea, almacén y color, utilidad global y tabla de costo, precio y margen por línea.',
+          callouts: ['Por línea, almacén y color', 'Utilidad calculada sola', 'Costo, PVP y margen'],
+        },
+        costs: {
+          aria: 'Pantalla real de Contabilidad: gastos de una importación como agente de aduana, estibaje, fletes e ISD, y el costo unitario y de venta de cada producto.',
+          callouts: ['Gastos de la importación', 'ISD y aranceles', 'Costo real por producto'],
+        },
+        planka: {
+          aria: 'Pantalla real de Tareas: los tableros de Planka por área (marketing, contabilidad, importaciones, ventas, logística) dentro del sistema.',
+          callouts: ['Planka dentro del sistema', 'Un tablero por área'],
+        },
+        crm: {
+          aria: 'Pantalla del CRM con datos de prueba: pestañas de bandeja, campañas, plantillas y embudos, y un embudo de cobros con clientes por etapa.',
+          callouts: ['Bandeja, campañas y embudos', 'Embudo de cobros', 'Saldos desde Perseo'],
+        },
+        ia: {
+          aria: 'Pantalla real del menú IA: Open WebUI embebido en el sistema con el agente Hermes.',
+          callouts: ['Open WebUI en el sistema', 'Agente con MCP propios'],
+        },
+        access: {
+          aria: 'Pantalla real de Administración: permisos por módulo para cada usuario y su vínculo con un agente de Chatwoot.',
+          callouts: ['Permisos por módulo', 'Vinculado a Chatwoot'],
         },
       },
     },

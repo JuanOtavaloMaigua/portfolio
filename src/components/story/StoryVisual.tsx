@@ -5,7 +5,19 @@ import Pipeline from './visuals/Pipeline';
 import Command from './visuals/Command';
 import Tenants from './visuals/Tenants';
 import MakilaFlow from './visuals/MakilaFlow';
-import { ScreenInventory, ScreenPos, ScreenStores } from './visuals/Screen';
+import {
+  ScreenAccess,
+  ScreenAnalytics,
+  ScreenCosts,
+  ScreenCrm,
+  ScreenIa,
+  ScreenInventory,
+  ScreenPlanka,
+  ScreenPos,
+  ScreenRfid,
+  ScreenStores,
+} from './visuals/Screen';
+import { KentexAiFlow, KentexCrmFlow, KentexSync } from './visuals/KentexNet';
 import type { Orientation, VisualLabels, VisualProps } from './visuals/shared';
 
 const loadFeatures = () => import('./motionFeatures').then((mod) => mod.default);
@@ -19,7 +31,17 @@ export type StoryVisualKey =
   | 'makila-flow'
   | 'makila-inventory'
   | 'makila-pos'
-  | 'makila-stores';
+  | 'makila-stores'
+  | 'kentex-sync'
+  | 'kentex-crm-flow'
+  | 'kentex-ai-flow'
+  | 'kentex-rfid'
+  | 'kentex-analytics'
+  | 'kentex-costs'
+  | 'kentex-planka'
+  | 'kentex-crm'
+  | 'kentex-ia'
+  | 'kentex-access';
 
 const VISUALS: Record<StoryVisualKey, (props: VisualProps) => React.JSX.Element> = {
   machines: Machines,
@@ -31,6 +53,16 @@ const VISUALS: Record<StoryVisualKey, (props: VisualProps) => React.JSX.Element>
   'makila-inventory': ScreenInventory,
   'makila-pos': ScreenPos,
   'makila-stores': ScreenStores,
+  'kentex-sync': KentexSync,
+  'kentex-crm-flow': KentexCrmFlow,
+  'kentex-ai-flow': KentexAiFlow,
+  'kentex-rfid': ScreenRfid,
+  'kentex-analytics': ScreenAnalytics,
+  'kentex-costs': ScreenCosts,
+  'kentex-planka': ScreenPlanka,
+  'kentex-crm': ScreenCrm,
+  'kentex-ia': ScreenIa,
+  'kentex-access': ScreenAccess,
 };
 
 export interface StoryVisualProps {

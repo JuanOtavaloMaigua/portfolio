@@ -9,9 +9,14 @@ export async function getFeaturedProjects(locale: Locale): Promise<CollectionEnt
   return entries.sort((a, b) => a.data.order - b.data.order);
 }
 
-export async function getExperience(locale: Locale): Promise<CollectionEntry<'experience'>[]> {
+async function getAllExperience(locale: Locale): Promise<CollectionEntry<'experience'>[]> {
   const entries = await getCollection('experience', byLocale(locale));
   return entries.sort((a, b) => a.data.order - b.data.order);
+}
+
+/** Experience entries shown in the timeline. */
+export async function getExperience(locale: Locale): Promise<CollectionEntry<'experience'>[]> {
+  return (await getAllExperience(locale)).filter((entry) => entry.data.listed);
 }
 
 /** "es/caiheng" -> "caiheng". The slug is shared by both locales. */
@@ -27,6 +32,6 @@ const hasStory = (entry: CollectionEntry<'experience'>): entry is StoryEntry => 
 
 /** Experience entries that have a story (case study) page in the given locale. */
 export async function getStories(locale: Locale): Promise<StoryEntry[]> {
-  const entries = await getExperience(locale);
+  const entries = await getAllExperience(locale);
   return entries.filter(hasStory);
 }

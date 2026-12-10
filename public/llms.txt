@@ -40,6 +40,12 @@ ERP para importadores y negocios textiles que construí: etiquetado por unidad c
 - [Historia del proyecto Makila](https://juanotavalo.dev/trabajo/freelance/)
 - [makila.io](https://makila.io)
 
+## Proyecto destacado: plataforma sobre Perseo (Kentex y Spazio)
+
+Sistema propio alrededor del ERP Perseo para una empresa textil y una ferretería: copia de Perseo en PostgreSQL sincronizada por cron (Perseo solo tiene API y una consulta de stock podía tardar 10 minutos), base de operaciones para transferencias, etiquetas y toma física con RFID, costos de importación por producto (FOB, fletes, aranceles, ISD), tareas en Planka, CRM omnicanal con Chatwoot, WhatsApp, Facebook e Instagram y agentes de IA vía OpenRouter, y dashboards con IA usando MCP propios. Self-hosted en un VPS con Coolify o Dokploy, respaldos en Cloudflare R2 y monitoreo con Sentry y Grafana.
+
+- [Historia de la plataforma sobre Perseo](https://juanotavalo.dev/trabajo/erp-perseo/)
+
 ## Otros enlaces
 
 - [Makila, software de inventario y ventas para importadores y pymes](https://makila.io)

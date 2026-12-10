@@ -101,6 +101,7 @@ const en: Dictionary = {
       development: 'In development',
     },
     story: 'Read the story',
+    preview: 'Preview:',
     visit: 'Visit',
   },
   experience: {
@@ -177,6 +178,11 @@ const en: Dictionary = {
     location: 'Location',
     stack: 'Stack',
     storyLabel: 'Story',
+    dashboards: {
+      eyebrow: 'AI menu',
+      title: 'Sample dashboards',
+      text: 'This is what the dashboards the AI builds from the combined data look like. Sample figures: switch menus and roles to see how what each person can see changes.',
+    },
     technical: {
       eyebrow: 'For recruiters',
       title: 'Technical details',
@@ -239,6 +245,51 @@ const en: Dictionary = {
         stores: {
           aria: 'Real Makila Administration screen: adding warehouses and mobile fairs, the list of stores and the access and register tabs.',
           callouts: ['Stores and mobile fairs', 'Every warehouse', 'Access and registers'],
+        },
+      },
+      kentex: {
+        sync: {
+          aria: 'Diagram: a cron pulls data from the Perseo API into a PostgreSQL copy; a second operations database stores transfers, labels and RFID stock counts and is matched with the copy; the web app reads both.',
+          nodes: ['Perseo API', 'Cron', 'Perseo copy', 'Web app', 'RFID', 'Transfers', 'Labels', 'Operations'],
+          caption: 'Before: up to 10 min per query · Now: read from the copy',
+        },
+        crmFlow: {
+          aria: 'Diagram: Facebook, Instagram and WhatsApp messages reach Chatwoot; an AI agent with OpenRouter models answers with data from the Perseo copy and labeling, and every conversation enters its funnel.',
+          nodes: ['Facebook · IG', 'WhatsApp', 'Chatwoot', 'AI agent', 'OpenRouter', 'Perseo copy', 'Labeling', 'Funnels'],
+          caption: 'Every message reaches the right funnel, with its context',
+        },
+        aiFlow: {
+          aria: 'Diagram: the Perseo copy, labeling, Planka and social media connect through custom MCPs to an AI agent that builds dashboards.',
+          nodes: ['Perseo copy', 'Labeling', 'Planka', 'Social', 'Custom MCPs', 'AI agent', 'Dashboards'],
+          caption: 'The whole business’s data, together in one chat',
+        },
+        rfid: {
+          aria: 'Real stock-count screen: a warehouse report with scan time, items found and not found, and the code-by-code detail.',
+          callouts: ['All of inventory', 'Found and not found', 'Code by code'],
+        },
+        analytics: {
+          aria: 'Analytics screen with sample figures: filters by line, warehouse and color, overall margin and a table of cost, price and margin per line.',
+          callouts: ['By line, warehouse, color', 'Margin computed for you', 'Cost, price and margin'],
+        },
+        costs: {
+          aria: 'Real accounting screen: costs of an import such as customs broker, stevedoring, freight and ISD tax, and the unit and selling cost of each product.',
+          callouts: ['Import costs', 'ISD and duties', 'True cost per product'],
+        },
+        planka: {
+          aria: 'Real tasks screen: Planka boards per area (marketing, accounting, imports, sales, logistics) inside the system.',
+          callouts: ['Planka inside the system', 'One board per area'],
+        },
+        crm: {
+          aria: 'CRM screen with test data: inbox, campaigns, templates and funnel tabs, and a collections funnel with customers per stage.',
+          callouts: ['Inbox, campaigns, funnels', 'Collections funnel', 'Balances from Perseo'],
+        },
+        ia: {
+          aria: 'Real AI menu screen: Open WebUI embedded in the system with the Hermes agent.',
+          callouts: ['Open WebUI in the system', 'Agent with custom MCPs'],
+        },
+        access: {
+          aria: 'Real admin screen: per-module permissions for each user and their link to a Chatwoot agent.',
+          callouts: ['Per-module permissions', 'Linked to Chatwoot'],
         },
       },
     },

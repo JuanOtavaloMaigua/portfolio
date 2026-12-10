@@ -24,6 +24,11 @@ const projects = defineCollection({
     url: z.string().url().optional(),
     /** Optional experience entry slug whose story tells this project. */
     story: z.string().optional(),
+    /** Optional section id inside the story to jump to (e.g. "crm"). */
+    anchor: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    /** Optional root-relative preview image shown on the card (ideally ~16:10 webp). */
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
   }),
 });
 
@@ -38,6 +43,16 @@ export const STORY_VISUALS = [
   'makila-inventory',
   'makila-pos',
   'makila-stores',
+  'kentex-sync',
+  'kentex-crm-flow',
+  'kentex-ai-flow',
+  'kentex-rfid',
+  'kentex-analytics',
+  'kentex-costs',
+  'kentex-planka',
+  'kentex-crm',
+  'kentex-ia',
+  'kentex-access',
 ] as const;
 
 /**
@@ -55,7 +70,9 @@ const story = z.object({
   /** Optional public link to the product, shown under the summary. */
   link: z.object({ label: z.string(), href: z.string().url() }).optional(),
   /** Optional interactive diagram shown at the top of the technical section. */
-  infra: z.enum(['makila']).optional(),
+  infra: z.enum(['makila', 'kentex']).optional(),
+  /** Show the interactive example dashboards in the technical section. */
+  dashboards: z.boolean().optional(),
   /** Optional root-relative share image (1200×630). */
   image: z.string().optional(),
   blocks: z
@@ -88,6 +105,8 @@ const experience = defineCollection({
     end: z.coerce.date().optional(),
     summary: z.string(),
     order: z.number().int(),
+    /** False for entries that only exist to hold a story (not shown in the experience list). */
+    listed: z.boolean().default(true),
     story: story.optional(),
   }),
 });

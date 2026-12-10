@@ -10,4 +10,6 @@ order: 1
 featured: true
 url: "https://makila.io"
 story: "freelance"
+image: "/stories/cards/makila-inventario.webp"
+imageAlt: "Inventario de Makila con código por prenda"
 ---

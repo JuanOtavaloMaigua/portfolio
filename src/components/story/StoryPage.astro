@@ -4,7 +4,8 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import WeaveDivider from '@/components/WeaveDivider.astro';
 import StoryVisual from '@/components/story/StoryVisual';
 import StoryVisualPanel from '@/components/story/StoryVisualPanel';
-import MakilaInfra from '@/components/story/MakilaInfra';
+import InfraMap from '@/components/story/InfraMap';
+import ErpDashboardDemo from '@/components/erp/ErpDashboardDemo.astro';
 import { SITE, whatsappUrl } from '@/config/site';
 import { entrySlug, type StoryEntry } from '@/lib/content';
 import {
@@ -37,6 +38,7 @@ const paths = storyPaths(slug);
 const path = hasCounterpart ? paths : { ...paths, [other]: '' };
 
 const home = localizePath(locale);
+const backHref = `${home}#${data.listed ? 'experience' : 'projects'}`;
 const period = `${formatMonthYear(data.start, locale)} – ${data.end ? formatMonthYear(data.end, locale) : t.experience.present}`;
 const paragraphs = (text: string) => text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const site = Astro.site ?? new URL(SITE.url);
@@ -72,7 +74,7 @@ const jsonLd = {
 >
   <article aria-labelledby="story-title">
     <header class="container-page pt-10 pb-12 sm:pt-14 sm:pb-16">
-      <a href={`${home}#experience`} class="link inline-flex min-h-11 items-center font-mono text-xs text-muted">
+      <a href={backHref} class="link inline-flex min-h-11 items-center font-mono text-xs text-muted">
         ← {t.story.back}
       </a>
       <p class="mt-6 font-mono text-xs tracking-wide text-accent uppercase">
@@ -171,9 +173,9 @@ const jsonLd = {
         </h2>
       </div>
       {
-        story.infra === 'makila' && (
+        story.infra && (
           <div class="mx-auto mt-8 w-full max-w-[1100px] px-4 sm:px-6">
-            <MakilaInfra client:visible locale={locale} />
+            <InfraMap client:visible map={story.infra} locale={locale} />
           </div>
         )
       }
@@ -182,6 +184,16 @@ const jsonLd = {
           <Content />
         </div>
       </div>
+      {
+        story.dashboards && (
+          <div class="mx-auto mt-12 w-full max-w-[1100px] px-4 sm:px-6">
+            <p class="font-mono text-xs tracking-wide text-accent uppercase">{t.story.dashboards.eyebrow}</p>
+            <h3 class="mt-2 text-xl font-semibold tracking-tight text-fg">{t.story.dashboards.title}</h3>
+            <p class="mt-2 mb-6 max-w-[65ch] text-muted">{t.story.dashboards.text}</p>
+            <ErpDashboardDemo locale={locale} />
+          </div>
+        )
+      }
     </section>
 
     <WeaveDivider id="story-3" />
@@ -196,7 +208,7 @@ const jsonLd = {
       <a href={whatsappUrl(t.contact.whatsappMessage)} class="btn btn-primary" target="_blank" rel="noopener">{t.story.cta.schedule}</a>
       <a href={`mailto:${SITE.email}`} class="btn btn-secondary">{t.story.cta.email}</a>
     </div>
-    <a href={`${home}#experience`} class="link mt-10 inline-flex min-h-11 items-center font-mono text-sm">
+    <a href={backHref} class="link mt-10 inline-flex min-h-11 items-center font-mono text-sm">
       ← {t.story.cta.home}
     </a>
   </section>

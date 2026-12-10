@@ -8,4 +8,6 @@ tech: ["Hetzner", "Coolify", "GitHub Actions", "PostgreSQL", "Cloudflare R2", "S
 status: "production"
 order: 5
 featured: true
+story: "erp-perseo"
+anchor: "technical"
 ---
