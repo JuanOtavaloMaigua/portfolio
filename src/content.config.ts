@@ -54,6 +54,8 @@ const story = z.object({
   stack: z.array(z.string()).min(1),
   /** Optional public link to the product, shown under the summary. */
   link: z.object({ label: z.string(), href: z.string().url() }).optional(),
+  /** Optional interactive diagram shown at the top of the technical section. */
+  infra: z.enum(['makila']).optional(),
   /** Optional root-relative share image (1200×630). */
   image: z.string().optional(),
   blocks: z

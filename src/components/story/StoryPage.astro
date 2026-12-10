@@ -4,6 +4,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import WeaveDivider from '@/components/WeaveDivider.astro';
 import StoryVisual from '@/components/story/StoryVisual';
 import StoryVisualPanel from '@/components/story/StoryVisualPanel';
+import MakilaInfra from '@/components/story/MakilaInfra';
 import { SITE, whatsappUrl } from '@/config/site';
 import { entrySlug, type StoryEntry } from '@/lib/content';
 import {
@@ -162,13 +163,24 @@ const jsonLd = {
 
     <WeaveDivider id="story-2" />
 
-    <section id="technical" aria-labelledby="technical-title" class="container-page py-16 sm:py-20">
-      <p class="font-mono text-xs tracking-wide text-accent uppercase">{t.story.technical.eyebrow}</p>
-      <h2 id="technical-title" class="mt-2 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
-        {t.story.technical.title}
-      </h2>
-      <div class="story-prose mt-8">
-        <Content />
+    <section id="technical" aria-labelledby="technical-title" class="py-16 sm:py-20">
+      <div class="container-page">
+        <p class="font-mono text-xs tracking-wide text-accent uppercase">{t.story.technical.eyebrow}</p>
+        <h2 id="technical-title" class="mt-2 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          {t.story.technical.title}
+        </h2>
+      </div>
+      {
+        story.infra === 'makila' && (
+          <div class="mx-auto mt-8 w-full max-w-[1100px] px-4 sm:px-6">
+            <MakilaInfra client:visible locale={locale} />
+          </div>
+        )
+      }
+      <div class="container-page">
+        <div class="story-prose mt-8">
+          <Content />
+        </div>
       </div>
     </section>
 

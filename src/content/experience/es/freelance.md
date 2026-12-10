@@ -17,8 +17,11 @@ story:
     - "PostgreSQL"
     - "Zebra RFID"
     - "Android (Kotlin)"
+    - "Redis"
+    - "Sentry"
     - "Coolify"
   image: "/og/story/makila-es.jpg"
+  infra: "makila"
   link:
     label: "makila.io"
     href: "https://makila.io"
@@ -64,7 +67,7 @@ story:
 - **Varias empresas en una plataforma:** esquema compartido con `tenant_id` en cada tabla, middleware que identifica la empresa y un modelo de acceso por módulo.
 - **Etiquetado:** etiquetas ZPL enviadas a impresoras Zebra, con código de barras o con chip RFID.
 - **App móvil:** app Android en Kotlin para lectores RFID de mano (Chainway, Zebra y Ezscan).
-- **Infraestructura:** VPS administrado con Coolify, respaldos en Cloudflare R2 y monitoreo con Sentry.
+- **Infraestructura:** VPS administrado con Coolify, Redis como caché, respaldos en Cloudflare R2 y monitoreo de errores con Sentry.
 
 ### Decisiones
 
