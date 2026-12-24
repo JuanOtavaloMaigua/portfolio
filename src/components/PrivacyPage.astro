@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PRIVACY, PRIVACY_PATHS } from '@/data/privacy';
+import { SITE } from '@/config/site';
+import type { Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const policy = PRIVACY[locale];
+---
+
+<BaseLayout locale={locale} title={`${policy.title} | ${SITE.name}`} description={policy.description} path={PRIVACY_PATHS}>
+  <article class="container-page py-16 sm:py-20">
+    <h1 class="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{policy.title}</h1>
+    <p class="mt-3 font-mono text-xs text-muted">{policy.updated}</p>
+    <p class="mt-6 max-w-2xl text-muted">{policy.intro}</p>
+    {
+      policy.blocks.map((block) => (
+        <section id={block.id} aria-labelledby={`${block.id}-title`} class="mt-10 max-w-2xl scroll-mt-24">
+          <h2 id={`${block.id}-title`} class="text-xl font-semibold tracking-tight text-fg">{block.title}</h2>
+          {block.paragraphs.map((text) => <p class="mt-3 text-muted">{text}</p>)}
+          {block.items && (
+            <ul class="mt-3 list-disc space-y-1.5 pl-5 text-muted">
+              {block.items.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+  </article>
+</BaseLayout>

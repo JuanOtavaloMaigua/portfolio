@@ -155,8 +155,8 @@ const es = {
     sticky: 'Hablemos',
   },
   footer: {
-    rights: 'Juan Otavalo',
     lab: 'Lab',
+    privacy: 'Privacidad',
   },
   lab: {
     eyebrow: 'Lab',

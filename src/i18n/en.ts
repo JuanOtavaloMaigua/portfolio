@@ -157,8 +157,8 @@ const en: Dictionary = {
     sticky: "Let's talk",
   },
   footer: {
-    rights: 'Juan Otavalo',
     lab: 'Lab',
+    privacy: 'Privacy',
   },
   lab: {
     eyebrow: 'Lab',
