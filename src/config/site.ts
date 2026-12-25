@@ -5,8 +5,8 @@ export const SITE = {
   name: 'Juan Otavalo',
   url: 'https://juanotavalo.dev',
   /** Legal identity shown in the footer and the privacy policy. Must match the tax registry and Meta word for word. */
-  legalName: 'Juan Otavalo Maigua',
-  legalLocation: 'Quito, Ecuador',
+  legalName: 'Juan Pedro Otavalo Maigua',
+  legalLocation: 'Otavalo, Imbabura, Ecuador',
   jobTitle: 'Full Stack Engineer',
   email: 'juanotavalomaigua@gmail.com',
   /** WhatsApp number in international format: country code + number, no +, spaces or national leading 0. */
